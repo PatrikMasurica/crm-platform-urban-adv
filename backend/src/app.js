@@ -3,8 +3,10 @@ const cors = require("cors");
 const pool = require("./config/db");
 
 const app = express();
+const notesRouter = require("./routes/notes");
 
 const clientsRouter = require("./routes/clients");
+const tasksRouter = require("./routes/tasks");
 
 const campaignsRouter = require("./routes/campaigns");
 
@@ -12,8 +14,9 @@ app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
 app.use("/api/clients", clientsRouter);
+app.use("/api/tasks", tasksRouter);
 app.use("/api/campaigns", campaignsRouter);
-
+app.use("/api/notes", notesRouter);
 app.get("/api/health", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW() AS time");
