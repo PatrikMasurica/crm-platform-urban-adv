@@ -4,8 +4,15 @@ const pool = require("./config/db");
 
 const app = express();
 
+const clientsRouter = require("./routes/clients");
+
+const campaignsRouter = require("./routes/campaigns");
+
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
+
+app.use("/api/clients", clientsRouter);
+app.use("/api/campaigns", campaignsRouter);
 
 app.get("/api/health", async (req, res) => {
   try {
