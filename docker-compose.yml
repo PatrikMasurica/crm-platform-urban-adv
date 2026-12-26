@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: urban-crm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crm_user
+      POSTGRES_PASSWORD: crm_dev_password
+      POSTGRES_DB: urban_crm
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - crm_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  crm_postgres_data:
