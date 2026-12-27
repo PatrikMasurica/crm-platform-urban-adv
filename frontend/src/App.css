@@ -1205,3 +1205,670 @@ tbody tr:hover {
     min-width: 130px;
   }
 }
+/* Urban CRM visual refinements - append to the END of App.css */
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f3f5f9;
+}
+
+.crm-layout {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  background: #f3f5f9;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  background: #f3f5f9;
+}
+
+/* Use the full available browser width instead of leaving empty side gutters. */
+.campaign-details-page {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 28px 34px 36px;
+  margin: 0;
+}
+
+.campaign-details-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  border: 1px solid #e5e9f1;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fd 100%);
+  box-shadow: 0 8px 24px rgba(30, 45, 75, 0.045);
+}
+
+.campaign-details-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.campaign-eyebrow {
+  color: #78849a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.campaign-details-hero h2 {
+  margin: 0;
+  color: #202b3c;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.campaign-details-hero p {
+  max-width: 760px;
+  margin: 0;
+  color: #788397;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.campaign-hero-status {
+  margin-top: 4px;
+}
+
+.campaign-back-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.campaign-details-page .campaign-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.campaign-details-page .campaign-detail-card {
+  min-height: 105px;
+  justify-content: center;
+  padding: 20px 22px;
+  border: 1px solid #e7ebf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(30, 45, 75, 0.035);
+}
+
+.campaign-details-page .campaign-detail-card span {
+  color: #8993a5;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.campaign-details-page .campaign-detail-card strong {
+  color: #263247;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.campaign-details-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.campaign-detail-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e7ebf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(30, 45, 75, 0.035);
+}
+
+.campaign-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.campaign-panel-heading h2 {
+  margin: 0 0 5px;
+  color: #263247;
+  font-size: 17px;
+}
+
+.campaign-panel-heading p {
+  margin: 0;
+  color: #8993a5;
+  font-size: 12px;
+}
+
+.campaign-panel-count {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: #f0edff;
+  color: #7158d8;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.campaign-detail-panel .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.campaign-detail-panel table {
+  width: 100%;
+}
+
+.campaign-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-details-page .campaign-note-card {
+  padding: 16px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #fafbfe;
+}
+
+.campaign-details-page .campaign-note-card p {
+  margin: 0 0 14px;
+  color: #3e4a5e;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.campaign-details-page .campaign-note-card > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.campaign-details-page .campaign-note-card > div > span {
+  margin-right: auto;
+  color: #929bad;
+  font-size: 11px;
+}
+
+.campaign-empty-state {
+  padding: 24px 12px;
+  color: #929bad;
+  font-size: 13px;
+  text-align: center;
+}
+
+.campaign-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.campaign-clickable-row:hover {
+  background: #f5f7fc;
+}
+
+.campaign-clickable-row:focus-visible {
+  outline: 2px solid #8973e6;
+  outline-offset: -2px;
+  background: #f5f7fc;
+}
+
+.campaign-row-hint {
+  margin-left: 8px;
+  color: #8b82bd;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.campaign-clickable-row:hover .campaign-row-hint,
+.campaign-clickable-row:focus-visible .campaign-row-hint {
+  opacity: 1;
+}
+
+@media (max-width: 1100px) {
+  .campaign-details-page .campaign-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .campaign-details-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .campaign-details-page {
+    padding: 18px 14px 28px;
+  }
+  .campaign-details-hero {
+    flex-direction: column;
+    padding: 22px;
+  }
+  .campaign-details-page .campaign-detail-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .campaign-details-page .campaign-detail-card {
+    padding: 16px;
+  }
+  .campaign-detail-panel {
+    padding: 16px;
+  }
+  .campaign-row-hint {
+    display: none;
+  }
+}
+
+/* Urban CRM visual refinements - append to the END of App.css */
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f3f5f9;
+}
+
+.crm-layout {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  background: #f3f5f9;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  background: #f3f5f9;
+}
+
+/* Use the full available browser width instead of leaving empty side gutters. */
+.campaign-details-page {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 28px 34px 36px;
+  margin: 0;
+}
+
+.campaign-details-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 32px;
+  margin-bottom: 22px;
+  border: 1px solid #e5e9f1;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fd 100%);
+  box-shadow: 0 8px 24px rgba(30, 45, 75, 0.045);
+}
+
+.campaign-details-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.campaign-eyebrow {
+  color: #78849a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.campaign-details-hero h2 {
+  margin: 0;
+  color: #202b3c;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.campaign-details-hero p {
+  max-width: 760px;
+  margin: 0;
+  color: #788397;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.campaign-hero-status {
+  margin-top: 4px;
+}
+
+.campaign-back-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.campaign-details-page .campaign-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.campaign-details-page .campaign-detail-card {
+  min-height: 105px;
+  justify-content: center;
+  padding: 20px 22px;
+  border: 1px solid #e7ebf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(30, 45, 75, 0.035);
+}
+
+.campaign-details-page .campaign-detail-card span {
+  color: #8993a5;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.campaign-details-page .campaign-detail-card strong {
+  color: #263247;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.campaign-details-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.campaign-detail-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e7ebf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(30, 45, 75, 0.035);
+}
+
+.campaign-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.campaign-panel-heading h2 {
+  margin: 0 0 5px;
+  color: #263247;
+  font-size: 17px;
+}
+
+.campaign-panel-heading p {
+  margin: 0;
+  color: #8993a5;
+  font-size: 12px;
+}
+
+.campaign-panel-count {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: #f0edff;
+  color: #7158d8;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.campaign-detail-panel .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.campaign-detail-panel table {
+  width: 100%;
+}
+
+.campaign-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-details-page .campaign-note-card {
+  padding: 16px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #fafbfe;
+}
+
+.campaign-details-page .campaign-note-card p {
+  margin: 0 0 14px;
+  color: #3e4a5e;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.campaign-details-page .campaign-note-card > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.campaign-details-page .campaign-note-card > div > span {
+  margin-right: auto;
+  color: #929bad;
+  font-size: 11px;
+}
+
+.campaign-empty-state {
+  padding: 24px 12px;
+  color: #929bad;
+  font-size: 13px;
+  text-align: center;
+}
+
+.campaign-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.campaign-clickable-row:hover {
+  background: #f5f7fc;
+}
+
+.campaign-clickable-row:focus-visible {
+  outline: 2px solid #8973e6;
+  outline-offset: -2px;
+  background: #f5f7fc;
+}
+
+.campaign-row-hint {
+  margin-left: 8px;
+  color: #8b82bd;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.campaign-clickable-row:hover .campaign-row-hint,
+.campaign-clickable-row:focus-visible .campaign-row-hint {
+  opacity: 1;
+}
+
+@media (max-width: 1100px) {
+  .campaign-details-page .campaign-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .campaign-details-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .campaign-details-page {
+    padding: 18px 14px 28px;
+  }
+  .campaign-details-hero {
+    flex-direction: column;
+    padding: 22px;
+  }
+  .campaign-details-page .campaign-detail-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .campaign-details-page .campaign-detail-card {
+    padding: 16px;
+  }
+  .campaign-detail-panel {
+    padding: 16px;
+  }
+  .campaign-row-hint {
+    display: none;
+  }
+}
+
+
+/* Updated main workspace colors and campaign table interactions */
+body,
+.crm-layout,
+.main-content {
+  background: #edf1f8;
+}
+
+/* Keep the sidebar untouched; tint only the workspace/content area. */
+.main-content {
+  background: #edf1f8;
+}
+
+.main-content > .clients-section,
+.main-content > .stats-grid,
+.main-content > .task-summary {
+  background: transparent;
+}
+
+/* Search and filter controls should blend with the white table surface. */
+.campaign-section .search-box,
+.campaign-section .search-box input,
+.campaign-section .filter-select {
+  background: #ffffff !important;
+}
+
+.campaign-section .search-box {
+  border: 1px solid #e5e9f1;
+}
+
+.campaign-section .search-box input {
+  color: #263247;
+}
+
+.campaign-section .search-box input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.campaign-section .filter-select {
+  border: 1px solid #e5e9f1;
+  color: #46536a;
+}
+
+/* Every cell in a campaign row opens its details, not just the campaign name. */
+.campaign-section .campaign-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.campaign-section .campaign-clickable-row:hover {
+  background: #f1f4fb;
+}
+
+.campaign-section .campaign-clickable-row:focus-visible {
+  outline: 2px solid #8973e6;
+  outline-offset: -2px;
+}
+
+.campaign-section .campaign-clickable-row td {
+  cursor: pointer;
+}
+
+.campaign-section .campaign-row-hint {
+  opacity: 0;
+}
+
+.campaign-section .campaign-clickable-row:hover .campaign-row-hint,
+.campaign-section .campaign-clickable-row:focus-visible .campaign-row-hint {
+  opacity: 1;
+}
+/* Dashboard: make every recent-campaign row clickable */
+.dashboard-campaign-row {
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.dashboard-campaign-row:hover {
+  background: #f1f4fb;
+}
+
+.dashboard-campaign-row:focus-visible {
+  outline: 2px solid #8973e6;
+  outline-offset: -2px;
+  background: #f1f4fb;
+}
+
+.dashboard-campaign-row td {
+  cursor: pointer;
+}
+/* Search bar - clean white style */
+.search-input,
+.search-bar,
+input[type="search"] {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+.search-input:focus,
+.search-bar:focus,
+input[type="search"]:focus {
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important;
+  outline: none;
+}
+
+.search-input::placeholder,
+.search-bar::placeholder,
+input[type="search"]::placeholder {
+  color: #e2e5ea;
+}

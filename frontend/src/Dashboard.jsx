@@ -21,7 +21,7 @@ function Dashboard({ onNavigate }) {
       const result = await response.json();
       setData(result);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Something went wrong while loading the dashboard.");
     } finally {
       setLoading(false);
     }
@@ -32,17 +32,23 @@ function Dashboard({ onNavigate }) {
   }, []);
 
   function formatMoney(value) {
+    const amount = Number(value);
+
     return new Intl.NumberFormat("en-IE", {
       style: "currency",
       currency: "EUR",
       maximumFractionDigits: 0,
-    }).format(Number(value || 0));
+    }).format(Number.isFinite(amount) ? amount : 0);
   }
 
   function formatDate(value) {
     if (!value) return "—";
 
-    return new Date(value).toLocaleDateString("en-GB", {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "—";
+
+    return date.toLocaleDateString("en-GB", {
       timeZone: "UTC",
       day: "2-digit",
       month: "short",
@@ -50,91 +56,84 @@ function Dashboard({ onNavigate }) {
     });
   }
 
-  const stats = data?.stats;
+  function goToCampaigns() {
+    if (typeof onNavigate === "function") {
+      onNavigate("Campaigns");
+    }
+  }
 
+  const stats = data?.stats || {};
   const campaigns = data?.recent_campaigns || [];
   const tasks = data?.upcoming_tasks || [];
 
-  const active = campaigns.filter(
-    (c) => c.status === "active"
-  ).length;
-
-  const planned = campaigns.filter(
-    (c) => c.status === "planned"
-  ).length;
-
-  const completed = campaigns.filter(
-    (c) => c.status === "completed"
-  ).length;
+  const active = campaigns.filter((campaign) => campaign.status === "active").length;
+  const planned = campaigns.filter((campaign) => campaign.status === "planned").length;
+  const completed = campaigns.filter((campaign) => campaign.status === "completed").length;
 
   const chartTotal = active + planned + completed;
 
-  const activePercent = chartTotal
-    ? (active / chartTotal) * 100
-    : 0;
-
-  const plannedPercent = chartTotal
-    ? (planned / chartTotal) * 100
-    : 0;
+  const activePercent = chartTotal ? (active / chartTotal) * 100 : 0;
+  const plannedPercent = chartTotal ? (planned / chartTotal) * 100 : 0;
 
   const chartBackground = chartTotal
     ? `conic-gradient(
         #7060df 0% ${activePercent}%,
-        #f0ad49 ${activePercent}% ${
-          activePercent + plannedPercent
-        }%,
-        #2eaa7b ${
-          activePercent + plannedPercent
-        }% 100%
+        #f0ad49 ${activePercent}% ${activePercent + plannedPercent}%,
+        #2eaa7b ${activePercent + plannedPercent}% 100%
       )`
     : "#e9eaf1";
 
   const cards = [
     {
       label: "Total Clients",
-      value: stats?.total_clients,
+      value: stats.total_clients,
       description: "Registered companies",
       icon: "♙",
       color: "purple",
     },
     {
       label: "Total Campaigns",
-      value: stats?.total_campaigns,
+      value: stats.total_campaigns,
       description: "All advertising campaigns",
       icon: "◈",
       color: "orange",
     },
     {
       label: "Active Campaigns",
-      value: stats?.active_campaigns,
+      value: stats.active_campaigns,
       description: "Currently running",
       icon: "↗",
       color: "green",
     },
     {
       label: "Pending Tasks",
-      value: stats?.pending_tasks,
+      value: stats.pending_tasks,
       description: "Awaiting action",
       icon: "☷",
       color: "blue",
     },
     {
       label: "Total Budget",
-      value: formatMoney(stats?.total_budget),
+      value: formatMoney(stats.total_budget),
       description: "Combined campaign budget",
       icon: "€",
       color: "purple",
     },
   ];
 
+  function handleCampaignRowKeyDown(event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      goToCampaigns();
+    }
+  }
+
   return (
     <div className="dashboard-page">
       <section className="welcome-section">
         <div>
           <h2>Business Overview</h2>
-          <p>
-            Track your clients, campaigns and team activity.
-          </p>
+          <p>Track your clients, campaigns and team activity.</p>
         </div>
 
         <button
@@ -147,9 +146,11 @@ function Dashboard({ onNavigate }) {
       </section>
 
       {error && (
-        <div className="error-message">
+        <div className="error-message" role="alert">
           {error}
-          <button onClick={fetchDashboard}>Try again</button>
+          <button onClick={fetchDashboard} disabled={loading}>
+            Try again
+          </button>
         </div>
       )}
 
@@ -158,15 +159,10 @@ function Dashboard({ onNavigate }) {
           <div className="stat-card" key={card.label}>
             <div className="stat-top">
               <span>{card.label}</span>
-              <div className={`stat-icon ${card.color}`}>
-                {card.icon}
-              </div>
+              <div className={`stat-icon ${card.color}`}>{card.icon}</div>
             </div>
 
-            <h3>
-              {loading ? "..." : card.value ?? "—"}
-            </h3>
-
+            <h3>{loading ? "..." : card.value ?? "—"}</h3>
             <p>{card.description}</p>
           </div>
         ))}
@@ -189,7 +185,7 @@ function Dashboard({ onNavigate }) {
               aria-label={`Active: ${active}, planned: ${planned}, completed: ${completed}`}
             >
               <div className="donut-center">
-                <strong>{chartTotal}</strong>
+                <strong>{loading ? "..." : chartTotal}</strong>
                 <span>Campaigns</span>
               </div>
             </div>
@@ -198,19 +194,19 @@ function Dashboard({ onNavigate }) {
               <div>
                 <span className="legend-dot legend-active"></span>
                 Active
-                <strong>{active}</strong>
+                <strong>{loading ? "—" : active}</strong>
               </div>
 
               <div>
                 <span className="legend-dot legend-planned"></span>
                 Planned
-                <strong>{planned}</strong>
+                <strong>{loading ? "—" : planned}</strong>
               </div>
 
               <div>
                 <span className="legend-dot legend-completed"></span>
                 Completed
-                <strong>{completed}</strong>
+                <strong>{loading ? "—" : completed}</strong>
               </div>
             </div>
           </div>
@@ -225,7 +221,7 @@ function Dashboard({ onNavigate }) {
 
             <button
               className="secondary-button"
-              onClick={() => onNavigate("Tasks")}
+              onClick={() => onNavigate?.("Tasks")}
             >
               View all
             </button>
@@ -245,9 +241,7 @@ function Dashboard({ onNavigate }) {
                     <small>Due: {formatDate(task.due_date)}</small>
                   </div>
 
-                  <span
-                    className={`priority-badge priority-${task.priority}`}
-                  >
+                  <span className={`priority-badge priority-${task.priority}`}>
                     {task.priority}
                   </span>
                 </div>
@@ -264,10 +258,7 @@ function Dashboard({ onNavigate }) {
             <p>Latest advertising campaigns and budgets</p>
           </div>
 
-          <button
-            className="secondary-button"
-            onClick={() => onNavigate("Campaigns")}
-          >
+          <button className="secondary-button" onClick={goToCampaigns}>
             View all
           </button>
         </div>
@@ -298,7 +289,15 @@ function Dashboard({ onNavigate }) {
                 </tr>
               ) : (
                 campaigns.map((campaign) => (
-                  <tr key={campaign.id}>
+                  <tr
+                    key={campaign.id}
+                    className="dashboard-campaign-row"
+                    onClick={goToCampaigns}
+                    onKeyDown={handleCampaignRowKeyDown}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`Open campaigns to view ${campaign.name}`}
+                  >
                     <td>
                       <div className="company-cell">
                         <div className="company-avatar">◈</div>
@@ -313,9 +312,7 @@ function Dashboard({ onNavigate }) {
                     </td>
 
                     <td>
-                      <span
-                        className={`status-badge status-${campaign.status}`}
-                      >
+                      <span className={`status-badge status-${campaign.status}`}>
                         <span className="status-dot"></span>
                         {campaign.status}
                       </span>
